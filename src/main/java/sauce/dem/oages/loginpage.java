@@ -7,7 +7,7 @@ public class loginpage extends basepage
     private By username = By.id("user-name");
     private By password = By.id("password");
     private By loginbutton = By.id("login-button");
-    private By errormessage = By.xpath("#login_button_container h3");
+    private By errormessage = By.cssSelector("#login_button_container h3");
 
     public void setusername(String text)
     {
@@ -22,10 +22,10 @@ public class loginpage extends basepage
         click(loginbutton);
         return new productspage();
     }
-    public productspage logintoapplication()
+    public productspage logintoapplication(String username, String password)
     {
-        setusername("username");
-        setPassword("password");
+        setusername(username);
+        setPassword(password);
         clicklogin();
         return new productspage();
     }
